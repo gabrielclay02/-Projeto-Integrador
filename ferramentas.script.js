@@ -1,174 +1,198 @@
-//==========================================//
-// aqui vou colocar todas as opções (switch)
-//=========================================//
-
-function iniciarferramenta(ferramenta) {
-  switch (ferramenta) {
-    case "desconto":
-      calculadoraDeDesconto();
-      break;
- 
-case "parcelas":
-      calculadoraDeParcelas();
-       break; 
-
-case "investimento":
-      simuladorinvestimento();
-       break;
-
-case "despesas":
-      divisordedespesas();
-       break;}}
-
-
-//==================================
-// 1 opção (calculadora de descontos)
-//==================================
-
+// ===================
+// FUNÇÕES DE CÁLCULO
+// =====================
 function calcularPrecoComDesconto(preco, percentual) {
   const desconto = (preco * percentual) / 100;
   return preco - desconto;}
 
-function calculadoraDeDesconto() {
-const precoproduto = Number(prompt("Digite o valor do produto:"));
-const porcentagem = Number(prompt("Digite a porcentagem de desconto (%):"));
-
-if (isNaN(precoproduto) || isNaN(porcentagem) || precoproduto <= 0 || porcentagem < 0 || porcentagem > 100) 
-
-{alert("Digite um preço maior que zero e um desconto entre 0 e 100.");}
- else {const valorFinal = calcularPrecoComDesconto(precoproduto, porcentagem);
- const valorDesconto = precoproduto - valorFinal;
-
- alert("Preço original: R$ " + precoproduto.toFixed(2) +
-      "\nDesconto aplicado: " + porcentagem + "%" +
-      "\nSeu desconto é de R$ " + valorDesconto.toFixed(2) +
-      "\nPreço final: R$ " + valorFinal.toFixed(2)
-    );}}
-
-
-
-//===============================
-// 2 calculadora de parcelas
-//=================================
-
 function calcularValorParcela(total, parcelas) {
-  return total / parcelas;
-}
+  return total / parcelas;}
 
-function calculadoraDeParcelas() {
-  const valorproduto = Number(prompt("Digite o valor total da compra:"));
-  const numeroparcelas = Number(prompt("Digite o número de parcelas:"));
-
-  if (isNaN(valorproduto) || isNaN(numeroparcelas) || valorproduto <= 0 || numeroparcelas <= 0 || !Number.isInteger(numeroparcelas)) {
-    alert("Corrija os valores digitados!");
-  } else {
-    const valorparcela = calcularValorParcela(valorproduto, numeroparcelas);
-
-    alert(
-      "Valor total da compra: R$ " + valorproduto.toFixed(2) +
-      "\nQuantidade de parcelas: " + numeroparcelas +
-      "\nO valor de cada parcela é de R$ " + valorparcela.toFixed(2)
-    );}}
-
-
-
-//=============================
-// 3. simulador de investimento
-//=============================
-
-function simuladorinvestimento() {
-  const valorInicial = Number(prompt("Quanto irá investir inicialmente? (R$)"));
-  const aporteMensal = Number(prompt("Digite o valor do aporte mensal (R$):"));
-  const taxaMensal = Number(prompt("Qual é a taxa de rendimento mensal? (%)"));
-  const meses = Number(prompt("Quantos meses o dinheiro ficará investido?"));
-
-  if (
-    isNaN(valorInicial) || isNaN(aporteMensal) || isNaN(taxaMensal) || isNaN(meses) ||
-    valorInicial <= 0 || aporteMensal < 0 || taxaMensal < 0 || meses <= 0
-  ) {
-    alert("Os dados estão incorretos! Verifique os valores informados.");
-  } else {
-    let saldo = valorInicial;
-    const taxaDecimal = taxaMensal / 100;
-
-    for (let i = 1; i <= meses; i++) {
-      saldo = saldo + (saldo * taxaDecimal);
-      saldo = saldo + aporteMensal;
-    }
-
-    const totalInvestido = valorInicial + (aporteMensal * meses);
-    const rendimentoObtido = saldo - totalInvestido;
-
-    alert(
-      "Saldo final: R$ " + saldo.toFixed(2) +
-      "\nTotal investido: R$ " + totalInvestido.toFixed(2) +
-      "\nRendimento obtido: R$ " + rendimentoObtido.toFixed(2)
-    );}}
-
+function calcularTotalDespesas(listaDespesas) {
+let total = 0;
+for (let i = 0; i < listaDespesas.length; i++) {
+total += listaDespesas[i].valor;}
+ return total;}
 
 
 // ==========================================
-// 4. DIVISOR DE DESPESAS (ENTREGA 2 - ARRAYS E OBJETOS)
+// 1. CALCULADORA DE DESCONTOS (DOM + EVENTOS)
+// ==========================================
+const formDesconto = document.getElementById("form-desconto");
+const resultadoDesconto = document.getElementById("resultado-desconto");
+
+formDesconto.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const precoOriginal = Number(document.getElementById("preco-original").value);
+  const percentual = Number(document.getElementById("percentual-desconto").value);
+
+  if (isNaN(precoOriginal) || isNaN(percentual) || precoOriginal <= 0 || percentual < 0 || percentual > 100) {
+    resultadoDesconto.classList.add("erro");
+    resultadoDesconto.innerHTML = "<p>Digite um preço maior que zero e um desconto entre 0% e 100%.</p>";
+    return;
+  }
+
+  resultadoDesconto.classList.remove("erro");
+  const valorFinal = calcularPrecoComDesconto(precoOriginal, percentual);
+  const valorEconomizado = precoOriginal - valorFinal;
+
+  resultadoDesconto.innerHTML =
+    "<p><strong>Preço original:</strong> R$ " + precoOriginal.toFixed(2) + "</p>" +
+    "<p><strong>Desconto (" + percentual + "%):</strong> R$ " + valorEconomizado.toFixed(2) + "</p>" +
+    "<p><strong>Preço final:</strong> R$ " + valorFinal.toFixed(2) + "</p>";});
+
+// ==========================================
+// 2. CALCULADORA DE PARCELAS (DOM + EVENTOS)
 // ==========================================
 
 
-function calcularTotalDespesas(listaDespesas) 
-{let total = 0;
-for (let i = 0; i < listaDespesas.length; i++) 
-{total += listaDespesas[i].valor;}
-return total;}
+const formParcelas = document.getElementById("form-parcelas");
+const resultadoParcelas = document.getElementById("resultado-parcelas");
 
-function divisordedespesas() {
-  const despesas = []; // Array para guardar os objetos
-  let continuar = true;
+formParcelas.addEventListener("submit", function (evento) {
+evento.preventDefault();
 
-  do {
-    const descricao = prompt("Digite a descrição da despesa (ex: Almoço, Mercado):");
+ const valorCompra = Number(document.getElementById("valor-compra").value);
+ const qtdParcelas = Number(document.getElementById("qtd-parcelas").value);
 
-    if (!descricao || descricao.trim() === "") {
-      alert("Descrição inválida! Informe o nome da despesa.");
-    } else {
-      const valor = Number(prompt("Digite o valor de '" + descricao + "' (R$):"));
+ if (isNaN(valorCompra) || isNaN(qtdParcelas) || valorCompra <= 0 || qtdParcelas <= 0 || !Number.isInteger(qtdParcelas)) {
+resultadoParcelas.classList.add("erro");
+resultadoParcelas.innerHTML = "<p>Informe um valor válido e uma quantidade inteira de parcelas maior que zero.</p>";
+ return;}
 
- if (isNaN(valor) || valor <= 0) {
-    alert("Valor inválido! Digite um número maior que zero.");} 
-else {
-        
-// Objeto com descrição e valor
-   
-  const novaDespesa = {
-  descricao: descricao.trim(),
-  valor: valor };
-  despesas.push(novaDespesa);}}
+ resultadoParcelas.classList.remove("erro");
+ const valorParcela = calcularValorParcela(valorCompra, qtdParcelas);
 
-continuar = confirm("Deseja informar outra despesa?");
-  } while (continuar);
+  resultadoParcelas.innerHTML =
+  "<p><strong>Valor total:</strong> R$ " + valorCompra.toFixed(2) + "</p>" +
+   "<p><strong>Quantidade de parcelas:</strong> " + qtdParcelas + "</p>" +
+   "<p><strong>Valor de cada parcela:</strong> R$ " + valorParcela.toFixed(2) + "</p>";
+});
+
+
+// ==========================================
+// 3. SIMULADOR DE INVESTIMENTOS (DOM + EVENTOS)
+// ==========================================
+const formInvestimento = document.getElementById("form-investimento");
+const resultadoInvestimento = document.getElementById("resultado-investimento");
+
+formInvestimento.addEventListener("submit", function (evento) {
+evento.preventDefault();
+
+ const valorInicial = Number(document.getElementById("valor-inicial").value);
+ const aporteMensal = Number(document.getElementById("aporte-mensal").value);
+ const taxaMensal = Number(document.getElementById("taxa-mensal").value);
+ const meses = Number(document.getElementById("meses-investimento").value);
+
+if (isNaN(valorInicial) || isNaN(aporteMensal) || isNaN(taxaMensal) || isNaN(meses) ||
+   valorInicial <= 0 || aporteMensal < 0 || taxaMensal < 0 || meses <= 0 ||Number.isInteger(meses)
+  ) 
+{resultadoInvestimento.classList.add("erro");
+resultadoInvestimento.innerHTML = "<p>Verifique os valores informados. O investimento inicial e os meses devem ser maiores que zero.</p>";
+return;}
+
+ resultadoInvestimento.classList.remove("erro");
+ let saldo = valorInicial;
+ const taxaDecimal = taxaMensal / 100;
+
+ for (let i = 1; i <= meses; i++) {
+ saldo = saldo + (saldo * taxaDecimal);
+ saldo = saldo + aporteMensal;}
+
+ const totalInvestido = valorInicial + (aporteMensal * meses);
+ const rendimentoObtido = saldo - totalInvestido;
+
+ resultadoInvestimento.innerHTML =
+ "<p><strong>Saldo final:</strong> R$ " + saldo.toFixed(2) + "</p>" +
+ "<p><strong>Total investido:</strong> R$ " + totalInvestido.toFixed(2) + "</p>" +
+ "<p><strong>Rendimento obtido:</strong> R$ " + rendimentoObtido.toFixed(2) + "</p>";
+});
+
+
+// ==========================================
+// 4. DIVISOR DE DESPESAS (ARRAYS + OBJETOS + DOM)
+// ==========================================
+const despesas = [];
+
+const formAdicionarDespesa = document.getElementById("form-adicionar-despesa");
+const listaDespesasEl = document.getElementById("lista-despesas");
+const inputQtdPessoas = document.getElementById("qtd-pessoas");
+const resultadoDespesas = document.getElementById("resultado-despesas");
+
+function atualizarInterfaceDespesas() {
+  listaDespesasEl.innerHTML = "";
+
+  for (let i = 0; i < despesas.length; i++) {
+  const item = document.createElement("li");
+
+  const texto = document.createElement("span");
+    texto.textContent = despesas[i].descricao + ": R$ " + despesas[i].valor.toFixed(2);
+
+ const btnRemover = document.createElement("button");
+ btnRemover.type = "button";
+ btnRemover.textContent = "Remover";
+ btnRemover.className = "btn-remover";
+
+  btnRemover.addEventListener("click", function () {
+  despesas.splice(i, 1);
+  atualizarInterfaceDespesas(); });
+
+  item.appendChild(texto);
+  item.appendChild(btnRemover);
+    listaDespesasEl.appendChild(item); }
 
   if (despesas.length === 0) {
-    alert("Nenhuma despesa foi cadastrada.");
-    return;
+    resultadoDespesas.classList.remove("erro");
+    resultadoDespesas.innerHTML = "<p>Nenhuma despesa cadastrada.</p>";
+    return;}
+
+ const qtdPessoas = Number(inputQtdPessoas.value);
+
+ if(isNaN(qtdPessoas) || qtdPessoas <= 0 || !Number.isInteger(qtdPessoas)) {
+   resultadoDespesas.classList.add("erro");
+   resultadoDespesas.innerHTML = "<p>Informe uma quantidade válida de pessoas (mínimo 1).</p>";
+   return;
   }
 
-  const totalPessoas = Number(prompt("Digite a quantidade de pessoas:"));
-
-  if (isNaN(totalPessoas) || totalPessoas <= 0 || !Number.isInteger(totalPessoas)) {
-    alert("Quantidade de pessoas inválida!");
-    return;
-  }
-
+  resultadoDespesas.classList.remove("erro");
   const totalDespesas = calcularTotalDespesas(despesas);
-  const valorPorPessoa = totalDespesas / totalPessoas;
+  const valorPorPessoa = totalDespesas / qtdPessoas;
 
-  let detalhamento = "Detalhamento das despesas:\n";
-  for (let i = 0; i < despesas.length; i++) {
-    detalhamento += "- " + despesas[i].descricao + ": R$ " + despesas[i].valor.toFixed(2) + "\n";
+  resultadoDespesas.innerHTML =
+    "<p><strong>Total das despesas:</strong> R$ " + totalDespesas.toFixed(2) + "</p>" +
+    "<p><strong>Quantidade de pessoas:</strong> " + qtdPessoas + "</p>" +
+    "<p><strong>Valor por pessoa:</strong> R$ " + valorPorPessoa.toFixed(2) + "</p>";
+}
+
+formAdicionarDespesa.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const inputDescricao = document.getElementById("descricao-despesa");
+  const inputValor = document.getElementById("valor-despesa");
+
+  const descricao = inputDescricao.value.trim();
+  const valor = Number(inputValor.value);
+
+  if (descricao === "" || isNaN(valor) || valor <= 0) {
+    resultadoDespesas.classList.add("erro");
+    resultadoDespesas.innerHTML = "<p>Informe uma descrição válida e um valor maior que zero.</p>";
+    return;
   }
 
-  alert(detalhamento + "\nTotal das despesas: R$ " + totalDespesas.toFixed(2) +
-    "\nQuantidade de pessoas: " + totalPessoas +
-    "\nValor por pessoa: R$ " + valorPorPessoa.toFixed(2)
-  );
-}
+  despesas.push({
+    descricao: descricao,
+    valor: valor
+  });
+
+  inputDescricao.value = "";
+  inputValor.value = "";
+  inputDescricao.focus();
+
+  atualizarInterfaceDespesas();
+});
+
+inputQtdPessoas.addEventListener("input", atualizarInterfaceDespesas);
 
 
 
