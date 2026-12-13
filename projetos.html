@@ -1,69 +1,136 @@
 <!doctype html>
 <html lang="pt-br">
 <head>
-<meta charset="utf-8>"
-<title> Site pessoal </title>
-<link rel="stylesheet" href="projetos.css">
+  
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Utilidades</title>
+  <link rel="stylesheet" href="projetos.css">
 </head>
 
-
 <body>
-  
+
 <nav class="menu-projetos">
-
-    <ul>
-        <li><a href="../index.html">Voltar ao menu principal</a></li>
+ <ul>
+    <li><a href="../index.html">Voltar ao menu principal</a></li>
     </ul>
-</nav>
+  </nav>
+
+  <header>
+    <h1>Central de Utilidades</h1>
+    <h2>Ferramentas simples e práticas para resolver situações do dia a dia</h2>
+  </header>
+
+  <section id="meus_projetos">
+    <div class="lista-projetos">
 
 
-<header> <h1> central de ultilidades</h1>
-<h2> feramentas simples e práticas para resolver situaçoes do dia dia </h2>
-</header>
 
+<!-- 1. CALCULADORA DE DESCONTOS -->
+      
+  <div class="projetos">
+        
+<h3>Calculadora de Descontos</h3>
+<img src="imagens/calculadora.jpg" alt="Foto de calculadora">
+<p>Descubra o quanto você economiza em uma compra</p>
 
-<section id="meus_projetos">
-<div class="lista-projetos">
+ <form id="form-desconto">
+ <label for="preco-original">Preço original (R$):</label>
+ <input type="number" id="preco-original" step="0.01" placeholder="Ex.: 200.00" required>
 
+ <label for="percentual-desconto">Desconto (%):</label>
+ <input type="number" id="percentual-desconto" step="0.01" placeholder="Ex.: 15" required>
 
+  <button type="submit">Calcular Desconto &gt;</button>
+   </form>
+
+   <div class="resultado" id="resultado-desconto"></div>
+    </div>
+
+  <!-- 2. CALCULADORA DE PARCELAS -->
+      
 <div class="projetos">
-<h3> calculadora de descontos</h3>
-<img src="imagens/calculadora.jpg" alt= "foto de calculadora"> 
-<p> descubra o quanto voce economiza em uma compra</p>
-<button type="button" onclick='iniciarferramenta("desconto")'>Calcular Desconto &gt;</button>
+<h3>Calculadora de Parcelas</h3>
+<img src="imagens/cartao.jpg" alt="Foto de um cartão">
+<p>Calcule as parcelas de uma compra sem juros</p>
+
+<form id="form-parcelas">
+<label for="valor-compra">Valor total da compra (R$):</label>
+<input type="number" id="valor-compra" step="0.01" placeholder="Ex.: 1200.00" required>
+
+<label for="qtd-parcelas">Quantidade de parcelas:</label>
+<input type="number" id="qtd-parcelas" step="1" placeholder="Ex.: 6" required>
+
+<button type="submit">Calcular Parcelas &gt;</button>
+</form>
+
+<div class="resultado" id="resultado-parcelas"></div>
 </div>
 
 
+
+<!-- 3. SIMULADOR DE INVESTIMENTOS -->
+      
 <div class="projetos">
-<h3> calculadora de parcelas</h3>
-<img src="imagens/cartao.jpg" alt= "foto de um cartão"> 
-<p> calculadora parcela de uma compra</p>
-<button type="button" onclick='iniciarferramenta("parcelas")'>Calcular Parcelas &gt;</button>
+<h3>Simulador de Investimentos</h3>
+<img src="imagens/grafico.jpg" alt="Foto de um gráfico">
+<p>Simule o crescimento de um investimento ao longo do tempo</p>
+
+<form id="form-investimento">
+<label for="valor-inicial">Investimento inicial (R$):</label>
+<input type="number" id="valor-inicial" step="0.01" placeholder="Ex.: 1000.00" required>
+
+<label for="aporte-mensal">Aporte mensal (R$):</label>
+<input type="number" id="aporte-mensal" step="0.01" placeholder="Ex.: 200.00" required>
+
+<label for="taxa-mensal">Taxa de rendimento mensal (%):</label>
+<input type="number" id="taxa-mensal" step="0.01" placeholder="Ex.: 1.00" required>
+
+<label for="meses-investimento">Período (meses):</label>
+<input type="number" id="meses-investimento" step="1" placeholder="Ex.: 12" required>
+
+ <button type="submit">Simular Investimento &gt;</button>
+  </form>
+
+<div class="resultado" id="resultado-investimento"></div>
 </div>
 
-
-
+<!-- 4. DIVISOR DE DESPESAS -->
+      
 <div class="projetos">
-<h3> simulador de investimentos</h3>
-<img src="imagens/grafico.jpg" alt= "foto de um grafico"> 
-<p> simule o crecimento de um investimento ao longo do tempo</p>
-<button type="button" onclick='iniciarferramenta("investimento")'>Simular Investimento &gt;</button>
-</div>
+ <h3>Divisor de Despesas</h3>
+ <img src="imagens/grupo.jpg" alt="Foto de grupo de pessoas">
+ <p>Descubra o quanto cada pessoa deve pagar em uma conta compartilhada</p>
 
+<form id="form-adicionar-despesa">
+<label for="descricao-despesa">Descrição da despesa:</label>
+<input type="text" id="descricao-despesa" placeholder="Ex.: Almoço, Mercado" required>
 
-<div class="projetos">
-<h3>divisor de despesas</h3>
-<img src="imagens/grupo.jpg" alt= "foto de boneco pessoas"> 
-<p> descubra o quanto um pessoa deve pagar em uma conta compartilhada</p>
-<button type="button" onclick='iniciarferramenta("despesas")'>Dividir Despesas &gt;</button>
-</div>
+<label for="valor-despesa">Valor (R$):</label>
+<input type="number" id="valor-despesa" step="0.01" placeholder="Ex.: 80.00" required>
 
-</section>
-<script src="ferramentas.script.js"></script>
+<button type="submit">Adicionar Despesa</button>
+</form>
+
+<h4>Despesas incluídas</h4>
+<ul id="lista-despesas"></ul>
+
+<label for="qtd-pessoas">Quantidade de pessoas:</label>
+ <input type="number" id="qtd-pessoas" step="1" value="1" min="1">
+
+<div class="resultado" id="resultado-despesas">
+ <p>Nenhuma despesa cadastrada.</p>
+ </div>
+ </div>
+
+ </div>
+ </section>
 
 <footer>
-  <p>© 2026 - Meu projeto Web</p>
-</footer>
+ <p>© 2026 - Meu projeto Web</p>
+ </footer>
 
+<script src="ferramentas.script.js"></script>
 </body>
 </html>
+
