@@ -1,4 +1,6 @@
-// aqui vou colocar todas as opções 
+//==========================================//
+// aqui vou colocar todas as opções (switch)
+//=========================================//
 
 function iniciarferramenta(ferramenta) {
   switch (ferramenta) {
@@ -19,88 +21,154 @@ case "despesas":
        break;}}
 
 
-
-
 //==================================
-// 1 opção (ferramenta de descontos)
+// 1 opção (calculadora de descontos)
 //==================================
 
+function calcularPrecoComDesconto(preco, percentual) {
+  const desconto = (preco * percentual) / 100;
+  return preco - desconto;}
 
 function calculadoraDeDesconto() {
-  
-const precoproduto = Number(prompt("Digite o valor do produto:"));            // Use const para valores que não serão reatribuídos.
-const porcentagem = Number(prompt("Digite a porcentagem de desconto (%):"));  // Use let quando o valor precisar ser alterado 
+const precoproduto = Number(prompt("Digite o valor do produto:"));
+const porcentagem = Number(prompt("Digite a porcentagem de desconto (%):"));
 
-  if (precoproduto <=0|| porcentagem <=0 || porcentagem >100){
-   alert("digite o preço mais que zero e um desconto entre 0 e 100");}
+if (isNaN(precoproduto) || isNaN(porcentagem) || precoproduto <= 0 || porcentagem < 0 || porcentagem > 100) 
 
-else { const valorDesconto = (precoproduto * porcentagem) / 100;
-      const valorFinal = precoproduto - valorDesconto;
+{alert("Digite um preço maior que zero e um desconto entre 0 e 100.");}
+ else {const valorFinal = calcularPrecoComDesconto(precoproduto, porcentagem);
+ const valorDesconto = precoproduto - valorFinal;
 
- alert( " seu desconto e de R$" + valorDesconto.toFixed(2)+
-"\nPreço final:R$" + valorFinal.toFixed(2)
-);
-}
-}
+ alert("Preço original: R$ " + precoproduto.toFixed(2) +
+      "\nDesconto aplicado: " + porcentagem + "%" +
+      "\nSeu desconto é de R$ " + valorDesconto.toFixed(2) +
+      "\nPreço final: R$ " + valorFinal.toFixed(2)
+    );}}
+
 
 
 //===============================
- // calcuadora de parcelas
+// 2 calculadora de parcelas
 //=================================
 
-function calculadoraDeParcelas() {
-const valorproduto = Number(prompt("Digite o valor do produto"));            
-const numeroparcelas = Number(prompt("digite o numero de parcelas"));
-const parcelaspagas = Number(prompt("Quantas parcelas já foram pagas?"));
+function calcularValorParcela(total, parcelas) {
+  return total / parcelas;
+}
 
-if(valorproduto <=0|| numeroparcelas <=0 || parcelaspagas <0 || parcelaspagas > numeroparcelas){
-alert("corrija os valores digitados");}
-else{ const valorparcela = valorproduto/numeroparcelas;
-      const parcelasfantando = numeroparcelas-parcelaspagas;
-alert(
-      "o valor de cada parcela e de R$"+ valorparcela.toFixed(2)+
-"\n parcelas que faltam:" + parcelasfantando);
-}}
+function calculadoraDeParcelas() {
+  const valorproduto = Number(prompt("Digite o valor total da compra:"));
+  const numeroparcelas = Number(prompt("Digite o número de parcelas:"));
+
+  if (isNaN(valorproduto) || isNaN(numeroparcelas) || valorproduto <= 0 || numeroparcelas <= 0 || !Number.isInteger(numeroparcelas)) {
+    alert("Corrija os valores digitados!");
+  } else {
+    const valorparcela = calcularValorParcela(valorproduto, numeroparcelas);
+
+    alert(
+      "Valor total da compra: R$ " + valorproduto.toFixed(2) +
+      "\nQuantidade de parcelas: " + numeroparcelas +
+      "\nO valor de cada parcela é de R$ " + valorparcela.toFixed(2)
+    );}}
 
 
 
 //=============================
-// simulador de investimento
+// 3. simulador de investimento
 //=============================
 
 function simuladorinvestimento() {
-const valorinicial = Number(prompt("quanto ira investir inicialmente?"));            
-const taxamensal = Number(prompt("qual e a taxa de rendimento mensal? (%)"));
-const meses = Number(prompt("Quantos messes o dinheiro ficara investido?"));
+  const valorInicial = Number(prompt("Quanto irá investir inicialmente? (R$)"));
+  const aporteMensal = Number(prompt("Digite o valor do aporte mensal (R$):"));
+  const taxaMensal = Number(prompt("Qual é a taxa de rendimento mensal? (%)"));
+  const meses = Number(prompt("Quantos meses o dinheiro ficará investido?"));
 
-if(valorinicial<=0|| taxamensal<0||meses<=0){
-alert("os dados estão incorretos");}
-else{
-const montante = valorinicial*(1 + taxamensal / 100)** meses; // ** eleva o fator de rendimento ao número de meses!
-const rendimento = montante-valorinicial;
+  if (
+    isNaN(valorInicial) || isNaN(aporteMensal) || isNaN(taxaMensal) || isNaN(meses) ||
+    valorInicial <= 0 || aporteMensal < 0 || taxaMensal < 0 || meses <= 0
+  ) {
+    alert("Os dados estão incorretos! Verifique os valores informados.");
+  } else {
+    let saldo = valorInicial;
+    const taxaDecimal = taxaMensal / 100;
 
-alert("o valor ivestido e de R$"+valorinicial.toFixed(2)+
-"\nrendimento estimado R$" + rendimento.toFixed(2)+
-"\n total estimado R$" + montante.toFixed(2));
-}}
+    for (let i = 1; i <= meses; i++) {
+      saldo = saldo + (saldo * taxaDecimal);
+      saldo = saldo + aporteMensal;
+    }
+
+    const totalInvestido = valorInicial + (aporteMensal * meses);
+    const rendimentoObtido = saldo - totalInvestido;
+
+    alert(
+      "Saldo final: R$ " + saldo.toFixed(2) +
+      "\nTotal investido: R$ " + totalInvestido.toFixed(2) +
+      "\nRendimento obtido: R$ " + rendimentoObtido.toFixed(2)
+    );}}
 
 
-//=========================
-//divisor de despesas
-//=========================
 
-function divisordedespesas(){
-const valorconta =Number(prompt("digite o valor total das contas?"));
-const totalpessoas =Number(prompt("digite o numero de pessoas"));
+// ==========================================
+// 4. DIVISOR DE DESPESAS (ENTREGA 2 - ARRAYS E OBJETOS)
+// ==========================================
 
-if(valorconta<0||totalpessoas <=0){
-alert("voce digitou um valor incorreto!");}
-else{
-const cadaumirapagar= valorconta/totalpessoas;
 
-alert(" a despesa total e de R$"+valorconta.toFixed(2)+
-"\n cada um ira pagar R$"+cadaumirapagar.toFixed(2));
-}}
+function calcularTotalDespesas(listaDespesas) 
+{let total = 0;
+for (let i = 0; i < listaDespesas.length; i++) 
+{total += listaDespesas[i].valor;}
+return total;}
+
+function divisordedespesas() {
+  const despesas = []; // Array para guardar os objetos
+  let continuar = true;
+
+  do {
+    const descricao = prompt("Digite a descrição da despesa (ex: Almoço, Mercado):");
+
+    if (!descricao || descricao.trim() === "") {
+      alert("Descrição inválida! Informe o nome da despesa.");
+    } else {
+      const valor = Number(prompt("Digite o valor de '" + descricao + "' (R$):"));
+
+ if (isNaN(valor) || valor <= 0) {
+    alert("Valor inválido! Digite um número maior que zero.");} 
+else {
+        
+// Objeto com descrição e valor
+   
+  const novaDespesa = {
+  descricao: descricao.trim(),
+  valor: valor };
+  despesas.push(novaDespesa);}}
+
+continuar = confirm("Deseja informar outra despesa?");
+  } while (continuar);
+
+  if (despesas.length === 0) {
+    alert("Nenhuma despesa foi cadastrada.");
+    return;
+  }
+
+  const totalPessoas = Number(prompt("Digite a quantidade de pessoas:"));
+
+  if (isNaN(totalPessoas) || totalPessoas <= 0 || !Number.isInteger(totalPessoas)) {
+    alert("Quantidade de pessoas inválida!");
+    return;
+  }
+
+  const totalDespesas = calcularTotalDespesas(despesas);
+  const valorPorPessoa = totalDespesas / totalPessoas;
+
+  let detalhamento = "Detalhamento das despesas:\n";
+  for (let i = 0; i < despesas.length; i++) {
+    detalhamento += "- " + despesas[i].descricao + ": R$ " + despesas[i].valor.toFixed(2) + "\n";
+  }
+
+  alert(detalhamento + "\nTotal das despesas: R$ " + totalDespesas.toFixed(2) +
+    "\nQuantidade de pessoas: " + totalPessoas +
+    "\nValor por pessoa: R$ " + valorPorPessoa.toFixed(2)
+  );
+}
 
 
 
