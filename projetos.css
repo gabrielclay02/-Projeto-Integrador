@@ -1,86 +1,227 @@
-.menu-projetos a {
-  background-color: #5986B3;
+/* Estilos dos formulários e resultados */
+
+.projetos form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  text-align: left;
 }
 
-
-
-
-
-
-.menu-projetos li {
-  text-align: center;
+.projetos label {
+  font-weight: bold;
+  font-size: 0.9rem;
 }
 
-
-p{text-align: left;}
-
-h1 { text-align: center;}
-h2 { text-align: center;}
-
-.projetos p {
-  line-height: 1.2;
+.projetos input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.95rem;
 }
+
+.projetos button {
+  margin-top: 6px;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.resultado {
+  margin-top: 12px;
+  padding: 10px;
+  background-color: #eef4ff;
+  border-left: 4px solid #2563eb;
+  border-radius: 4px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.erro {
+  background-color: #fee2e2;
+  border-left-color: #dc2626;
+  color: #991b1b;
+}
+
+#lista-despesas {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;}
 
 * {
   box-sizing: border-box;
-}
-
-
-body {
   margin: 0;
-  padding: 24px;
+  padding: 0;
   font-family: Arial, sans-serif;
 }
 
-
-header { text-align: center;
- margin-bottom: 48px;
+body {
+  background-color: #f4f4f9;
+  color: #333;
 }
 
+
+.menu-projetos ul {
+  list-style: none;
+  background-color: #1e3a8a;
+  padding: 12px 20px;
+}
+
+.menu-projetos a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+header {
+  background-color: #1e3a8a;
+  color: #fff;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+header h1 {
+  margin-bottom: 8px;
+}
+
+header h2 {
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+/* Grade dos 4 cards */
 .lista-projetos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 15px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
 }
 
+/* Cada card individual */
 .projetos {
-  width: 240px;
- padding: 20px;
-text-align: center;
-border: 1px solid #ddd;
-  border-radius: 12px;
-  background: #f5f7fa;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
 }
 
+.projetos h3 {
+  color: #1e3a8a;
+  margin-bottom: 10px;
+}
+
+
 .projetos img {
-  width: 100%;
-  height: 140px;
-  object-fit: contain;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 10px auto;
+  display: block;
 }
 
-.projetos h3,
 .projetos p {
-  margin: 12px 0;
-  line-height: 1.4;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
 }
 
-.menu-projetos {
-  display: inline-block;
-  margin: 16px;
-  padding: 10px 16px;
-  background-color: #1677c8;
-  color: white;
-  text-decoration: none;
-  border-radius: 6px;
+
+.projetos form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.projetos label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  display: block;
+  text-align: left;
+  margin-top: 6px;
+}
+
+.projetos input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.projetos button {
+  margin-top: 8px;
+  padding: 10px;
+  background-color: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.projetos button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Caixa de resultado */
+.resultado {
+  margin-top: 12px;
+  padding: 10px;
+  background-color: #eef4ff;
+  border-left: 4px solid #2563eb;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.erro {
+  background-color: #fee2e2;
+  border-left-color: #dc2626;
+  color: #991b1b;
+}
+
+/* Lista do Divisor de Despesas */
+.projetos h4 {
+  margin-top: 15px;
+  margin-bottom: 6px;
+  text-align: left;
+  color: #1e3a8a;
+}
+
+#lista-despesas {
+  list-style: none;
+  margin-bottom: 10px;
+}
+
+#lista-despesas li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8fafc;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  font-size: 0.85rem;
+}
+
+.btn-remover {
+  margin-top: 0;
+  padding: 4px 8px;
+  background-color: #dc2626;
+  font-size: 0.75rem;
 }
 
 footer {
   text-align: center;
- display: flex;
-  justify-content: center;
-  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 0.9rem;
 }
 
 
